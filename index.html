@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SRENG Sophea — Programming Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#94a3b8; --accent:#7c3aed; --glass: rgba(255,255,255,0.04);
+      --radius:14px; --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%; margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; background:linear-gradient(180deg,#071025 0%,#071427 60%); color:#e6eef8}
+    .wrap{max-width:var(--maxw); margin:40px auto; padding:28px; border-radius:18px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); backdrop-filter: blur(6px); box-shadow: 0 8px 30px rgba(2,6,23,0.6)}
+    header{display:flex; gap:20px; align-items:center; justify-content:space-between}
+    .profile{display:flex; gap:18px; align-items:center}
+    .avatar{width:86px; height:86px; border-radius:14px; background:linear-gradient(135deg,var(--accent),#2dd4bf); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:28px; color:white}
+    h1{margin:0; font-size:24px}
+    p.lead{margin:6px 0 0; color:var(--muted)}
+    .actions{display:flex; gap:10px}
+    .btn{padding:10px 14px; border-radius:10px; background:var(--glass); border:1px solid rgba(255,255,255,0.04); cursor:pointer; color:inherit; text-decoration:none}
+
+    main{margin-top:26px; display:grid; grid-template-columns: 1fr 360px; gap:22px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00)); padding:18px; border-radius:12px; border:1px solid rgba(255,255,255,0.03)}
+
+    /* Left column */
+    .about h2, .skills h2, .projects h2, .experience h2{font-size:18px; margin:0 0 12px}
+    .about p{color:var(--muted); margin:0}
+
+    .skills-list{display:flex; flex-wrap:wrap; gap:8px}
+    .skill{padding:8px 10px; border-radius:10px; background:rgba(255,255,255,0.03); color:var(--muted); font-weight:600; font-size:13px}
+
+    .projects-grid{display:grid; gap:12px}
+    .project{display:flex; gap:12px; align-items:flex-start}
+    .proj-thumb{width:86px; height:64px; border-radius:8px; background:linear-gradient(135deg,#0ea5a6,#7c3aed); display:flex; align-items:center; justify-content:center; font-weight:700}
+    .proj-body h3{margin:0; font-size:15px}
+    .proj-body p{margin:6px 0 0; color:var(--muted); font-size:13px}
+    .proj-tags{margin-top:8px; display:flex; gap:8px; flex-wrap:wrap}
+    .tag{font-size:12px; padding:6px 8px; border-radius:8px; background:rgba(255,255,255,0.02); color:var(--muted)}
+
+    /* Right column */
+    .contact h2{margin-top:0}
+    .contact-list{display:flex; flex-direction:column; gap:10px}
+    .contact-item{display:flex; gap:10px; align-items:center}
+    .contact-item small{color:var(--muted)}
+
+    footer{margin-top:18px; text-align:center; color:var(--muted); font-size:13px}
+
+    /* Responsive */
+    @media (max-width:980px){main{grid-template-columns:1fr} .wrap{margin:20px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="profile">
+        <div class="avatar">YN</div>
+        <div>
+          <h1>SRENG Sophea — Software Developer</h1>
+          <p class="lead">Full‑stack engineer who builds reliable, maintainable systems and delightful user experiences.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="#projects">Projects</a>
+        <a class="btn" id="downloadBtn" href="#contact">Contact</a>
+      </div>
+    </header>
+
+    <main>
+      <div>
+        <section class="card about">
+          <h2>About</h2>
+          <p>Hi — I'm <strong>Sreng Sophea</strong>. I focus on building performant web applications and clean APIs. I love working on teams that value testing, good architecture, and continuous learning.</p>
+        </section>
+
+        <section class="card skills" style="margin-top:12px">
+          <h2>Skills</h2>
+          <div class="skills-list">
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">JavaScript (ES6+)</div>
+            <div class="skill">TypeScript</div>
+            <div class="skill">React</div>
+            <div class="skill">Node.js</div>
+            <div class="skill">Python</div>
+            <div class="skill">Django / Flask</div>
+            <div class="skill">PostgreSQL</div>
+            <div class="skill">Docker</div>
+            <div class="skill">AWS</div>
+            <div class="skill">Git</div>
+          </div>
+        </section>
+
+        <section id="projects" class="card projects" style="margin-top:12px">
+          <h2>Selected Projects</h2>
+          <div class="projects-grid">
+            <article class="project">
+              <div class="proj-thumb">PW</div>
+              <div class="proj-body">
+                <h3>Personal Portfolio Website</h3>
+                <p>A responsive static site built with modern React tooling. Includes interactive project previews and contact form.</p>
+                <div class="proj-tags"><span class="tag">React</span><span class="tag">Vercel</span><span class="tag">CI/CD</span></div>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="proj-thumb">EC</div>
+              <div class="proj-body">
+                <h3>E‑commerce Web App</h3>
+                <p>Full‑stack app with product catalog, authentication, and checkout flow. Focused on performance and security.</p>
+                <div class="proj-tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span></div>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="proj-thumb">DB</div>
+              <div class="proj-body">
+                <h3>Data Visualization Dashboard</h3>
+                <p>Interactive charts and filters for large datasets. Built with Flask and Plotly, with server‑side caching for speed.</p>
+                <div class="proj-tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Plotly</span></div>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="proj-thumb">AI</div>
+              <div class="proj-body">
+                <h3>AI Chatbot</h3>
+                <p>Conversational assistant deployed on Telegram. Uses lightweight NLP models for FAQ answering and simple workflows.</p>
+                <div class="proj-tags"><span class="tag">NLP</span><span class="tag">Python</span><span class="tag">Telegram API</span></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="card experience" style="margin-top:12px">
+          <h2>Experience & Education</h2>
+          <p style="color:var(--muted); margin:0">B.Sc. in Computer Science — Digital University of Cambodia<br/>Software Engineer — Digital Industry (2Year–Present)</p>
+        </section>
+      </div>
+
+      <aside>
+        <section class="card contact">
+          <h2>Contact</h2>
+          <div class="contact-list">
+            <div class="contact-item"><strong>Email</strong><small> srengsophea131@gmail.com</small></div>
+            <div class="contact-item"><strong>GitHub</strong><small> github.com/yourusername</small></div>
+            <div class="contact-item"><strong>LinkedIn</strong><small> linkedin.com/in/yourprofile</small></div>
+            <div class="contact-item"><strong>Location</strong><small> Kampong Cham, Cambodia</small></div>
+          </div>
+
+          <div style="margin-top:14px">
+            <a class="btn" href="https://github.com/">View GitHub</a>
+            <a class="btn" href="mailto:your.email@example.com">Email Me</a>
+          </div>
+        </section>
+
+        <section class="card" style="margin-top:12px">
+          <h2>Quick Links</h2>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <a class="btn" href="#projects">Projects</a>
+            <a class="btn" href="#contact">Download PDF</a>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer>
+      Built with ❤️ — Edit this single‑file HTML to personalize content and deploy anywhere (Netlify, Vercel, GitHub Pages).
+    </footer>
+  </div>
+
+  <script>
+    // Small helper: trigger print (user can save as PDF)
+    document.getElementById('downloadBtn')?.addEventListener('click', function(e){
+      e.preventDefault(); window.print();
+    });
+  </script>
+</body>
+</html>
