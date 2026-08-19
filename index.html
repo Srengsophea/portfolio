@@ -12,10 +12,10 @@
     }
     *{box-sizing:border-box}
     html,body{height:100%; margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; background:linear-gradient(180deg,#071025 0%,#071427 60%); color:#e6eef8}
-    .wrap{max-width:var(--maxw); margin:40px auto; padding:28px; border-radius:18px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); backdrop-filter: blur(6px); box-shadow: 0 8px 30px rgba(2,6,23,0.6)}
+    .wrap{max-width:var(--maxw); margin:40px auto; padding:28px; border-radius:18px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); backdrop-filter: blur(6px);}
     header{display:flex; gap:20px; align-items:center; justify-content:space-between}
     .profile{display:flex; gap:18px; align-items:center}
-    .avatar{width:86px; height:86px; border-radius:14px; background:linear-gradient(135deg,var(--accent),#2dd4bf); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:28px; color:white}
+    .avatar{width:86px; height:86px; border-radius:14px; background:linear-gradient(135deg,var(--accent),#2dd4bf); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:28px}
     h1{margin:0; font-size:24px}
     p.lead{margin:6px 0 0; color:var(--muted)}
     .actions{display:flex; gap:10px}
@@ -49,6 +49,30 @@
 
     /* Responsive */
     @media (max-width:980px){main{grid-template-columns:1fr} .wrap{margin:20px}}
+
+    /* Typing animation for role */
+    .role{display:inline-block; margin-left:6px; vertical-align:middle}
+    .typing{
+      display:inline-block;
+      overflow:hidden;
+      white-space:nowrap;
+      border-right:.12em solid rgba(230,238,248,0.9); /* caret */
+      box-sizing:content-box;
+      width:0ch;
+      animation: typing 4s steps(20,end) infinite, blinkCaret .75s step-end infinite;
+    }
+
+    /* typing keyframes: type (0→40%), hold (40→60%), erase (60→100%) */
+    @keyframes typing{
+      0%{width:0ch}
+      40%{width:20ch}
+      60%{width:20ch}
+      100%{width:0ch}
+    }
+    @keyframes blinkCaret{
+      50%{border-color:transparent}
+    }
+
   </style>
 </head>
 <body>
@@ -57,7 +81,7 @@
       <div class="profile">
         <div class="avatar">YN</div>
         <div>
-          <h1>SRENG Sophea — Software Developer</h1>
+          <h1>SRENG Sophea — <span class="role"><span class="typing">Full-Stack Developer</span></span></h1>
           <p class="lead">Full‑stack engineer who builds reliable, maintainable systems and delightful user experiences.</p>
         </div>
       </div>
@@ -71,7 +95,7 @@
       <div>
         <section class="card about">
           <h2>About</h2>
-          <p>Hi — I'm <strong>Sreng Sophea</strong>. I focus on building performant web applications and clean APIs. I love working on teams that value testing, good architecture, and continuous learning.</p>
+          <p>Hi — I'm <strong>Sreng Sophea</strong>. I focus on building performant web applications and clean APIs. I love working on teams that value testing, good architecture, and continuous improvement.</p>
         </section>
 
         <section class="card skills" style="margin-top:12px">
